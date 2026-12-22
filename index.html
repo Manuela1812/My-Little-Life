@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>My Little Life 2 (expansão completa)</title>
+<meta name="claude:search" content="Central pessoal pastel com uma dragãozinha roxa animada, a Daisy. A pessoa manda texto, áudio, foto, link ou documento na conversa e tudo é guardado e organizado: agenda de folhear, tarefas, compras, desejos, livros, ideias, projetos, diário, saúde, faculdade, finanças, arquivos e links. Tem painel, pesquisa em tudo e importação do WhatsApp. Planner, segundo cérebro, notas e organizador.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Agenda, finanças e cartas em um só lugar, com a Daisy.">
+<meta name="theme-color" content="#FBE1EA">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Little Life"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/agenda.css"><link rel="stylesheet" href="css/vida.css">
+</head>
+<body>
+<div id="carrega" role="status" aria-label="Abrindo o My Little Life"><img src="assets/id/logo.webp" alt="My Little Life"><i><b></b></i></div>
+
+<main id="inicio" class="tela" aria-label="Agenda guardada" hidden>
+  <nav class="topo"><span><button class="ib" id="i-config" aria-label="Configurações"><img src="assets/ui8/UI-11.webp" alt=""></button><button class="ib sino" aria-label="Próximos lembretes"><img src="assets/ui8/UI-12.webp" alt=""><b hidden></b></button></span><button class="ib" id="i-cal" aria-label="Abrir no calendário"><img src="assets/ui8/UI-06.webp" alt=""></button></nav>
+  <h1><img src="assets/id/logo.webp" alt="My Little Life"></h1>
+  <div class="cena">
+    <img class="pap p1" src="assets/pap/PP-08.webp" alt=""><img class="pap p2" src="assets/pap/PP-06.webp" alt=""><img class="pap p3" src="assets/pap/PP-11.webp" alt=""><img class="pap p4" src="assets/pap/PP-01.webp" alt="">
+    <button id="capa" aria-label="Agenda fechada. Toque para abrir no dia de hoje"><span class="miolo"></span><img id="capa-img" src="assets/capas/rosa.webp" alt=""></button>
+    <div class="recepcao" data-palco data-k=".9" data-max="250"></div>
+  </div>
+  <div class="pe-capa"><button id="abrir" class="magico" hidden style="display:none">Toque para abrir a agenda</button><button id="i-mic" aria-label="Gravar um áudio para a agenda"><img src="assets/ui8/UI-01.webp" alt=""></button></div>
+  <button id="i-perm" class="bt" hidden>Permitir microfone</button>
+</main>
+
+<main id="agenda" class="tela" aria-label="Agenda aberta" hidden>
+  <header class="cab">
+    <button class="ib sino" aria-label="Próximos lembretes"><img src="assets/ui8/UI-12.webp" alt=""><b hidden></b></button>
+    <div class="fita"><button id="mes-ant" aria-label="Mês anterior">‹</button><button id="mes" aria-expanded="false"></button><button id="mes-prox" aria-label="Próximo mês">›</button></div>
+    <button class="ib" id="buscar" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button class="ib" id="a-config" aria-label="Configurações"><img src="assets/ui8/UI-11.webp" alt=""></button>
+  </header>
+  <section id="calendario" aria-label="Calendário"><div class="dsem" aria-hidden="true"></div><div id="dias"></div>
+    <div id="cal-pe" hidden><button class="bt" id="hoje">Ir para hoje</button><label class="bt">Outra data <input type="date" id="ir-data" aria-label="Ir para uma data"></label></div></section>
+  <div id="palco"><button class="seta e" id="ant" aria-label="Dia anterior"><img src="assets/ui/anterior.webp" alt=""></button>
+    <div id="livro"><div id="folhas"></div></div><div id="abas" role="group" aria-label="Meses"></div>
+  <button class="seta d" id="prox" aria-label="Próximo dia"><img src="assets/ui/proxima.webp" alt=""></button></div>
+  <div id="canetas" class="flut" hidden></div><div id="bandeja" class="flut" hidden></div>
+  <nav id="barra" class="flut" aria-label="Ferramentas" hidden></nav>
+  <div id="prateleira" data-palco data-k=".93" data-fim="126" data-ini="4" data-chao="5" data-max="128"><button id="p-mais" aria-label="Novo compromisso"><img src="assets/ui/adicionar.webp" alt=""></button><button id="p-ferr" aria-label="Ferramentas de escrita" aria-expanded="false"><img src="assets/pap/PP-04.webp" alt=""></button></div>
+</main>
+
+<main id="painel" class="tela modulo" aria-label="Painel" hidden>
+  <header class="cenario baixo" style="--cena:url(../assets/cenas/mesa-dia.webp)"><h2>Meu dia</h2><button class="ib canto" id="p-buscar" aria-label="Pesquisar em tudo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><div class="chao" data-palco data-k=".9" data-chao="4" data-max="130" data-x=".7"></div></header>
+  <div class="rola"><p class="sub" id="p-data"></p><div id="p-corpo" class="corpo"></div></div>
+</main>
+
+<main id="areas" class="tela modulo" aria-label="Áreas" hidden>
+  <header class="cenario baixo" style="--cena:url(../assets/cenas/sala.webp)"><h2><button id="a-volta" aria-label="Voltar para as áreas" hidden><img src="assets/ui/anterior.webp" alt=""></button><span id="a-titulo">Áreas</span></h2><button class="ib canto" id="a-buscar" aria-label="Pesquisar em tudo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><div class="chao" data-palco data-k=".9" data-chao="4" data-max="130" data-x=".62"></div></header>
+  <div class="abas txt" id="a-abas" role="group" aria-label="Partes da área"></div>
+  <div class="rola" id="a-rola"><div id="a-corpo" class="corpo"></div></div><button id="a-mais" class="mais" aria-label="Novo registro" hidden><img src="assets/ui/adicionar.webp" alt=""></button>
+</main>
+
+<main id="tesouro" class="tela modulo" aria-label="Tesouro Mágico" hidden>
+  <header class="cenario" style="--cena:url(../assets/cenas/tesouro.webp)"><h2>Tesouro Mágico</h2><div class="saldo"><span>Saldo total</span><strong id="t-saldo">R$ 0,00</strong><small id="t-mes"></small></div><div class="chao" data-palco data-k=".9" data-chao="4" data-max="150" data-fim="22" data-x=".2"></div></header>
+  <div class="abas" id="t-abas" role="group" aria-label="Partes do tesouro"></div>
+  <div class="rola" id="t-rola"><div id="t-corpo" class="corpo"></div></div><button id="t-mais" class="mais" aria-label="Registrar"><img src="assets/ui/adicionar.webp" alt=""></button>
+</main>
+
+<main id="correio" class="tela modulo" aria-label="Correio Mágico" hidden>
+  <header class="cenario" style="--cena:url(../assets/cenas/correio.webp)"><h2>Correio Mágico</h2><div class="chao" data-palco data-k=".9" data-chao="4" data-max="150" data-x=".42"></div></header>
+  <div class="abas" id="c-abas" role="group" aria-label="Caixas"></div><div class="rola"><div id="c-corpo" class="corpo"></div></div>
+</main>
+
+<main id="conversa" class="tela modulo" aria-label="Conversar com a Daisy" hidden>
+  <header class="cenario baixo" style="--cena:url(../assets/cenas/sala.webp)"><h2>Daisy</h2><div class="chao" data-palco data-k=".94" data-chao="4" data-max="150" data-x=".42"></div><div class="canto grupo"><button class="ib" id="d-buscar" aria-label="Pesquisar em tudo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button class="ib" id="d-filtrar" aria-label="Pesquisar no histórico" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button><button class="ib" id="d-caixa" aria-label="Caixa de entrada"><img src="assets/correio/EM-08.webp" alt=""><b hidden></b></button></div></header>
+  <div id="d-fixas" hidden></div>
+  <div class="rola" id="d-lista" aria-live="polite"></div>
+  <div id="d-selecao" hidden></div>
+  <div id="d-sug"><button>Resumo do dia</button><button>O que tenho amanhã?</button><button>O que preciso comprar?</button><button>Quais tarefas estão atrasadas?</button><button>Quanto gastei este mês?</button><button>Cartas importantes?</button></div>
+  <div id="d-anexos" hidden></div>
+  <form id="d-form"><textarea id="d-texto" rows="1" placeholder="Mande qualquer coisa" aria-label="Mensagem para a Daisy" maxlength="20000"></textarea><button class="bt forte">Enviar</button><button type="button" id="d-anexar" aria-label="Enviar foto, documento ou link"><img src="assets/ui/adicionar.webp" alt=""></button></form>
+</main>
+
+<div id="gravando" class="flut" hidden role="status"><i></i><canvas id="onda" width="160" height="40"></canvas><time>0:00</time><p id="g-txt"></p><button class="bt" id="g-desc">Descartar</button><button class="bt forte" id="g-ok"><img src="assets/ui8/UI-03.webp" alt="">Parar e salvar</button></div>
+<nav id="nav" aria-label="Partes do app">
+  <button data-ir="painel"><img src="assets/pap/PP-08.webp" alt="">Painel</button>  <button data-ir="agenda"><img src="assets/ui8/UI-07.webp" alt="">Agenda</button><button data-ir="tesouro"><img src="assets/ui8/UI-08.webp" alt="">Tesouro</button>
+  <button id="mic" aria-label="Gravar um áudio para a agenda"><span><img src="assets/ui8/UI-01.webp" alt=""></span>Falar</button>
+  <button data-ir="correio"><img src="assets/ui8/UI-09.webp" alt="">Correio<b hidden></b></button><button data-ir="conversa"><img src="assets/ui8/UI-10.webp" alt="">Daisy</button><button data-ir="areas"><img src="assets/correio/EM-10.webp" alt="">Áreas</button>
+</nav>
+<div id="avisos" aria-live="polite"></div>
+<div id="lembrete" hidden role="alertdialog" aria-labelledby="l-tit"><div id="l-palco" data-palco data-k=".96" data-max="230" data-x=".5" data-pose="acena"></div><div class="moldura"><p id="l-quando"></p><h2 id="l-tit"></h2><div class="acoes"><button class="bt" id="l-depois">Daqui a 5 min</button><button class="bt" id="l-ver">Ver na agenda</button><button class="bt forte" id="l-ok">Entendi</button></div></div></div>
+<noscript>Ative o JavaScript para usar o My Little Life.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

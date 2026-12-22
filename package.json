@@ -1,0 +1,1 @@
+{"name":"my-little-life","version":"2.1.0","private":true,"type":"module","scripts":{"teste":"node --test \"testes/*.test.mjs\""}}
